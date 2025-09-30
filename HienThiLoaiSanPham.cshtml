@@ -1,0 +1,49 @@
+﻿@model IEnumerable<Bai1.Models.LoaiSanPham>
+@{
+    ViewBag.Title = "HienThiLoaiSanPham";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>HienThiLoaiSanPham</h2>
+<p>
+    @Html.ActionLink("Them moi Loai San Pham moi", "AddNew_LoaiSanPham")
+</p>
+<table class="table table-striped border">
+    <thead>
+        <tr>
+            <th>
+                Ma San Pham
+            </th>
+            <th>
+                Ten San Pham
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MaLoai)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TenLoai)
+                </td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit_PhongBan", new { id = item.MaLoai })
+                    @Html.ActionLink("Detail", "Detail_PhongBan", new { id = item.MaLoai })
+                    @Html.ActionLink("Delete", "Delete_PhongBan", new { id = item.MaLoai })
+                </td>
+            </tr>
+     
+    </tbody>
+</table>
+
+@{
+    if (ViewBag.Message != null)
+    {
+        <div>@ViewBag.Message</div>
+    }
+}
+
+
